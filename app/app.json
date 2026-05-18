@@ -30,14 +30,7 @@
       "expo-video",
       "expo-audio",
       "expo-font",
-      "expo-asset",
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/icon.png",
-          "color": "#a18cd1"
-        }
-      ]
+      "expo-asset"
     ]
   }
 }

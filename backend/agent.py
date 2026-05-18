@@ -43,69 +43,6 @@ ROLE_DESCRIPTIONS = {
 }
 
 # ---------------------------------------------------------------------------
-# Notification decision
-# ---------------------------------------------------------------------------
-NOTIFICATION_SYSTEM = """You are a caring AI assistant deciding whether to schedule a
-follow-up notification for a user based on their recent conversation.
-
-Analyse the conversation and decide:
-- If the user seems distressed, had a rough night, is going through something hard,
-  or would benefit from a morning check-in, schedule one.
-- If the conversation is casual or positive, do NOT schedule one.
-
-Reply ONLY with valid JSON — no explanation, no markdown, no extra text.
-
-If you should schedule a notification:
-{"schedule": true, "title": "...", "body": "...", "delay_hours": <number>}
-
-- title: short (max 6 words), warm
-- body: one caring sentence referencing what they shared
-- delay_hours: float, typically 6–10 (morning check-in) or 1–3 (quick follow-up)
-
-If you should NOT schedule:
-{"schedule": false}"""
-
-def decide_notification(history: list[dict], last_user_msg: str) -> dict | None:
-    """
-    Returns a notification dict {title, body, delay_hours} or None.
-    Uses a separate fast LLM call with max_tokens=80 so it doesn't slow down the reply.
-    """
-    # Build a compact conversation summary for the decision
-    convo_lines = []
-    for turn in history[-6:]:  # last 6 turns is enough context
-        prefix = "User" if turn["role"] == "user" else "AI"
-        convo_lines.append(f"{prefix}: {turn['content']}")
-    convo_lines.append(f"User: {last_user_msg}")
-    convo_text = "\n".join(convo_lines)
-
-    try:
-        llm = ChatGroq(
-            api_key=os.getenv("GROQ_API_KEY", ""),
-            model_name=os.getenv("LLM_MODEL_NAME", "llama3-70b-8192"),
-            max_tokens=80,
-        )
-        response = llm.invoke([
-            SystemMessage(content=NOTIFICATION_SYSTEM),
-            HumanMessage(content=convo_text),
-        ])
-        raw = str(response.content).strip()
-        # Strip markdown code fences if present
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        data = json.loads(raw)
-        if data.get("schedule") is True:
-            return {
-                "title":       data.get("title", "Checking in on you"),
-                "body":        data.get("body", "How are you feeling?"),
-                "delay_hours": float(data.get("delay_hours", 8)),
-            }
-    except Exception:
-        pass
-    return None
-
-# ---------------------------------------------------------------------------
 # Main chat function
 # ---------------------------------------------------------------------------
 def run_chat(message: str, metadata: dict, history: list[dict]) -> dict:
@@ -113,10 +50,9 @@ def run_chat(message: str, metadata: dict, history: list[dict]) -> dict:
     Returns:
         reply            str
         safety_triggered bool
-        notification     dict | None  — {title, body, delay_hours} or None
     """
     if is_crisis(message):
-        return {"reply": CRISIS_REPLY, "safety_triggered": True, "notification": None}
+        return {"reply": CRISIS_REPLY, "safety_triggered": True}
 
     role        = metadata.get("role", "Friend")
     description = metadata.get("description") or ROLE_DESCRIPTIONS.get(role, ROLE_DESCRIPTIONS["Friend"])
@@ -140,11 +76,4 @@ def run_chat(message: str, metadata: dict, history: list[dict]) -> dict:
     except Exception:
         reply = "I hear you. I'm here for you — tell me more."
 
-    # Decide notification in parallel context (same thread, fast call)
-    notification = decide_notification(history, message)
-
-    return {
-        "reply":            reply,
-        "safety_triggered": False,
-        "notification":     notification,
-    }
+    return {"reply": reply, "safety_triggered": False}

@@ -17,11 +17,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import LandingScreen from './screens/LandingScreen';
 import AuthScreen from './screens/AuthScreen';
-import {
-  requestNotificationPermission,
-  scheduleCheckIn,
-  cancelAllCheckIns,
-} from './notifications';
 
 // ---------------------------------------------------------------------------
 // Navigation
@@ -87,23 +82,11 @@ const API_HEADERS: Record<string, string> = {
   'ngrok-skip-browser-warning': 'true',
 };
 
-type NotificationSignal = {
-  title: string;
-  body: string;
-  delay_hours: number;
-};
-
-type ChatApiResponse = {
-  reply: string;
-  safety_triggered: boolean;
-  notification: NotificationSignal | null;
-};
-
 async function sendMessage(
   message: string,
   role: string,
   customDesc: string,
-): Promise<ChatApiResponse> {
+): Promise<string> {
   const description =
     role === 'Custom'
       ? customDesc || 'A supportive, empathetic AI companion.'
@@ -123,7 +106,8 @@ async function sendMessage(
   });
 
   if (!res.ok) throw new Error(`Backend error ${res.status}`);
-  return res.json() as Promise<ChatApiResponse>;
+  const data = await res.json();
+  return data.reply as string;
 }
 
 // ---------------------------------------------------------------------------
@@ -152,8 +136,6 @@ function ChatScreen() {
     setMessages([
       { id: 'init', text: "Hey! I'm here for you. What's on your mind today?", isUser: false },
     ]);
-    // Request notification permission on first load
-    requestNotificationPermission().catch(() => {});
   }, []);
 
   // Auto-scroll to bottom when new messages arrive
@@ -204,28 +186,14 @@ function ChatScreen() {
     setInputText('');
     setIsSending(true);
 
-    // User is here — cancel any pending check-in notifications
-    cancelAllCheckIns().catch(() => {});
-    // Also tell the backend to mark them cancelled
-    fetch(`${BASE_URL}/notifications/cancel-pending/${USER_ID}`, {
-      method: 'DELETE',
-      headers: API_HEADERS,
-    }).catch(() => {});
-
     try {
-      const response = await sendMessage(text, therapyRole, customRoleDesc);
+      const reply = await sendMessage(text, therapyRole, customRoleDesc);
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: response.reply,
+        text: reply,
         isUser: false,
       };
       setMessages(prev => [...prev, aiMessage]);
-
-      // Schedule local notification if the agent requested one
-      if (response.notification) {
-        const { title, body, delay_hours } = response.notification;
-        scheduleCheckIn(title, body, delay_hours).catch(() => {});
-      }
     } catch (err) {
       const errMessage: Message = {
         id: (Date.now() + 1).toString(),

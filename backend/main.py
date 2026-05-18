@@ -87,19 +87,6 @@ def chat_endpoint(req: ChatRequest, db: Session = Depends(get_db)):
             handled=True,
         ))
 
-    # 5. Persist notification task if agent scheduled one
-    notif = result.get("notification")
-    if notif:
-        from datetime import timedelta
-        scheduled_for = datetime.utcnow() + timedelta(hours=notif["delay_hours"])
-        db.add(NotificationTask(
-            user_id=req.user_id,
-            title=notif["title"],
-            body=notif["body"],
-            scheduled_for=scheduled_for,
-            status="pending",
-        ))
-
     db.commit()
 
     return ChatResponse(
@@ -108,7 +95,6 @@ def chat_endpoint(req: ChatRequest, db: Session = Depends(get_db)):
         memory_actions=[],
         notification_actions=[],
         safety_triggered=result["safety_triggered"],
-        notification=notif,
     )
 
 # ---------------------------------------------------------------------------
@@ -205,20 +191,3 @@ def del_notification(notification_id: int, db: Session = Depends(get_db)):
     db.query(NotificationTask).filter(NotificationTask.id == notification_id).delete()
     db.commit()
     return {"status": "deleted"}
-
-@app.delete("/notifications/cancel-pending/{user_id}")
-def cancel_pending_notifications(user_id: int, db: Session = Depends(get_db)):
-    """Called by the app when the user opens it and sends a message.
-    Marks all pending notifications as cancelled so the app knows to dismiss them."""
-    updated = (
-        db.query(NotificationTask)
-        .filter(
-            NotificationTask.user_id == user_id,
-            NotificationTask.status == "pending",
-        )
-        .all()
-    )
-    for task in updated:
-        task.status = "cancelled"
-    db.commit()
-    return {"status": "cancelled", "count": len(updated)}

@@ -170,7 +170,6 @@ class ChatResponse(BaseModel):
     memory_actions: List[str]
     notification_actions: List[str]
     safety_triggered: bool
-    notification: Optional[Dict[str, Any]] = None
 
 class MemoryRequest(BaseModel):
     user_id: int
