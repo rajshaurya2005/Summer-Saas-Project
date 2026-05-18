@@ -1,10 +1,8 @@
 .env
 __pycache__/
 *.pyc
-*.pyo
 .venv/
+env/
 chroma_db/
-hf_cache/
 *.db
 *.sqlite3
-ngrok*.log

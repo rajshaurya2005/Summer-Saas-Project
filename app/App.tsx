@@ -105,7 +105,10 @@ async function sendMessage(
     body: JSON.stringify(body),
   });
 
-  if (!res.ok) throw new Error(`Backend error ${res.status}`);
+  if (!res.ok) {
+    throw new Error(`Backend error ${res.status}`);
+  }
+
   const data = await res.json();
   return data.reply as string;
 }

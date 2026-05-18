@@ -9,7 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 def get_llm() -> ChatGroq:
     return ChatGroq(
         api_key=os.getenv("GROQ_API_KEY", ""),
-        model_name=os.getenv("LLM_MODEL_NAME", "llama3-70b-8192"),
+        model_name=os.getenv("LLM_MODEL_NAME", "llama-3.3-70b-versatile"),
         max_tokens=100,
     )
 

@@ -52,7 +52,7 @@ def get_ngrok_url():
 
 @app.post("/chat", response_model=ChatResponse)
 def chat_endpoint(req: ChatRequest, db: Session = Depends(get_db)):
-    # 1. Fetch last 10 messages as context
+    # 1. Fetch last 10 messages (user + assistant) for this conversation as context
     recent = (
         db.query(Message)
         .filter(Message.conversation_id == req.conversation_id)
@@ -60,12 +60,13 @@ def chat_endpoint(req: ChatRequest, db: Session = Depends(get_db)):
         .limit(10)
         .all()
     )
+    # Reverse so they're oldest → newest for the LLM
     history = [{"role": m.role, "content": m.content} for m in reversed(recent)]
 
-    # 2. Run agent
+    # 2. Run the agent (safety check + LLM call with history)
     result = run_chat(req.message, req.metadata or {}, history)
 
-    # 3. Persist messages
+    # 3. Persist both messages
     db.add(Message(
         conversation_id=req.conversation_id,
         role="user",
@@ -78,7 +79,7 @@ def chat_endpoint(req: ChatRequest, db: Session = Depends(get_db)):
         content=result["reply"],
     ))
 
-    # 4. Log safety event
+    # 4. Log safety event if triggered
     if result["safety_triggered"]:
         db.add(SafetyEvent(
             user_id=req.user_id,

@@ -1,0 +1,51 @@
+t=2026-05-18T06:45:30+0530 lvl=info msg="no configuration paths supplied"
+t=2026-05-18T06:45:30+0530 lvl=info msg="using configuration at default config path" path="/Users/shaurya/Library/Application Support/ngrok/ngrok.yml"
+t=2026-05-18T06:45:30+0530 lvl=info msg="open config file" path="/Users/shaurya/Library/Application Support/ngrok/ngrok.yml" err=nil
+t=2026-05-18T06:45:30+0530 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-05-18T06:45:30+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-05-18T06:45:30+0530 lvl=info msg="client session established" obj=tunnels.session
+t=2026-05-18T06:45:30+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-05-18T06:45:31+0530 lvl=info msg="started tunnel" obj=tunnels name=command_line addr=http://localhost:8000 url=https://ce43-182-75-45-16.ngrok-free.app
+t=2026-05-18T07:14:53+0530 lvl=info msg=start pg=/api/tunnels id=a0a8ad53d334fc1d
+t=2026-05-18T07:14:53+0530 lvl=info msg=end pg=/api/tunnels id=a0a8ad53d334fc1d status=200 dur=521.416µs
+t=2026-05-18T07:15:08+0530 lvl=info msg="join connections" obj=join id=4a07a345785e l=127.0.0.1:8000 r=182.75.45.16:61117
+t=2026-05-18T07:17:49+0530 lvl=info msg=start pg=/api/tunnels id=427f1f5643c489a7
+t=2026-05-18T07:17:49+0530 lvl=info msg=end pg=/api/tunnels id=427f1f5643c489a7 status=200 dur=277.5µs
+t=2026-05-18T07:19:54+0530 lvl=info msg="join connections" obj=join id=90f60644d520 l=127.0.0.1:8000 r=103.177.232.62:10004
+t=2026-05-18T07:20:15+0530 lvl=info msg="join connections" obj=join id=1c5d74b9bd08 l=127.0.0.1:8000 r=103.177.232.62:10004
+t=2026-05-18T07:20:26+0530 lvl=info msg="join connections" obj=join id=b11f7e947124 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:20:38+0530 lvl=info msg="join connections" obj=join id=e78d522ecc6b l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:22:25+0530 lvl=info msg="join connections" obj=join id=8a2764bfd5c5 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:23:03+0530 lvl=info msg="join connections" obj=join id=59eeb6c23bf8 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:23:10+0530 lvl=info msg="join connections" obj=join id=c5793c48bf7a l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:23:18+0530 lvl=info msg="join connections" obj=join id=f945bd05a90d l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:23:25+0530 lvl=info msg="join connections" obj=join id=0eb7f4820af1 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:25:09+0530 lvl=info msg="join connections" obj=join id=3128aff157df l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:25:37+0530 lvl=info msg="join connections" obj=join id=6c5edecf698f l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:25:44+0530 lvl=info msg="join connections" obj=join id=b203aa90be3a l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:25:54+0530 lvl=info msg="join connections" obj=join id=e4ae9110cdde l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:26:15+0530 lvl=info msg="join connections" obj=join id=d3b45811267a l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:27:50+0530 lvl=info msg="join connections" obj=join id=04a07ac5c589 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:27:59+0530 lvl=info msg="join connections" obj=join id=8151e4338393 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:28:09+0530 lvl=info msg="join connections" obj=join id=13870d6d6208 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:28:22+0530 lvl=info msg="join connections" obj=join id=c08711996c51 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:28:32+0530 lvl=info msg="join connections" obj=join id=b8dfb2515ffc l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:30:42+0530 lvl=info msg="join connections" obj=join id=66a47a58b17e l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:31:05+0530 lvl=info msg="join connections" obj=join id=211ac65ecf20 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:31:12+0530 lvl=info msg="join connections" obj=join id=fd747d903389 l=127.0.0.1:8000 r=182.75.45.16:6167
+t=2026-05-18T07:44:40+0530 lvl=info msg="join connections" obj=join id=d8727bf26e3d l=127.0.0.1:8000 r=182.75.45.16:16550
+t=2026-05-18T07:44:54+0530 lvl=info msg="join connections" obj=join id=96bae24b6969 l=127.0.0.1:8000 r=182.75.45.16:16550
+t=2026-05-18T07:45:16+0530 lvl=info msg="join connections" obj=join id=3e4d5bb5b395 l=127.0.0.1:8000 r=182.75.45.16:16550
+t=2026-05-18T07:46:26+0530 lvl=info msg="join connections" obj=join id=3fe73600d900 l=127.0.0.1:8000 r=182.75.45.16:16550
+t=2026-05-18T07:51:15+0530 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=5700866593fc err="read EOF from remote peer"
+t=2026-05-18T07:51:17+0530 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=6d40554012ad clientid=c2685cc7bf2e08125eb02f353b5b9132
+t=2026-05-18T07:51:25+0530 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-05-18T07:51:36+0530 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-05-18T07:51:44+0530 lvl=info msg="client session established" obj=tunnels.session
+t=2026-05-18T07:51:44+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-05-18T07:52:08+0530 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=174f6db0ec68 clientid=c2685cc7bf2e08125eb02f353b5b9132
+t=2026-05-18T07:52:08+0530 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=5700866593fc err="session closed"
+t=2026-05-18T07:52:18+0530 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp 13.127.105.236:443: i/o timeout"
+t=2026-05-18T07:52:29+0530 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp 13.127.105.236:443: i/o timeout"
+t=2026-05-18T07:52:36+0530 lvl=info msg="client session established" obj=tunnels.session
+t=2026-05-18T07:52:36+0530 lvl=info msg="tunnel session started" obj=tunnels.session
